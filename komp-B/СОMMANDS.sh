@@ -23,6 +23,14 @@ git push -u origin main
 3. git push — отправить обновления на GitHub.
 
 
+
+
+git clone git@github.com:Georgiy-L-Plotnikov/.emacs.git
+git pull
+git add .
+git commit -m "Обновил конфиг со второго ПК"
+git push
+
 # END
 
 
