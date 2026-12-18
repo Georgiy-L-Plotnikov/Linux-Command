@@ -5,7 +5,8 @@ eval "$(ssh-agent -s)"
 ssh-add ~/.ssh/id_ed25519
 cat ~/.ssh/id_ed25519.pub
 ssh -T git@github.com
-git remote set-url origin git@github.com:Georgiy-L-Plotnikov/.emacs.git
+git config --global user.name "Georgiy-L-Plotnikov"
+git config --global user.email "g.l.plotnikov@gmail.com"
 
 
 git init
