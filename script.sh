@@ -264,17 +264,3 @@ sudo apt --fix-broken install -y
 # ** Firefox
 # Расширение для темной темы фаерфокс: Dark Reader
 
-# * Разработка на C и покрытие кода (GCC / gcov)
-# ** Прямая компиляция тестов
-gcc -std=c11 -O0 -g --coverage hla.c test_unit.c -lm -o build/test_cov_unit
-gcc -std=c11 -O0 -g --coverage hla.c test_fuzz.c -lm -o build/test_cov_fuzz
-./build/test_cov_unit
-./build/test_cov_fuzz
-gcov -b build/test_cov_unit-hla
-
-# ** Компиляция через объектный файл
-gcc -std=c11 -O0 -g --coverage -c hla.c -o build/hla.o
-gcc -std=c11 -O0 -g --coverage build/hla.o test_unit.c -lm -o build/u
-gcc -std=c11 -O0 -g --coverage build/hla.o test_fuzz.c -lm -o build/f
-./build/u && ./build/f
-gcov -b build/hla
