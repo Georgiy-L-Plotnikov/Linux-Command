@@ -264,3 +264,26 @@ sudo apt --fix-broken install -y
 # ** Firefox
 # Расширение для темной темы фаерфокс: Dark Reader
 
+
+# * Нейросети
+
+inxi -Fxxxz | tee ~/hardware_report.txt
+
+curl -LsSf https://llama.app/install.sh | sh
+
+llama --version
+
+export PATH="$HOME/.local/bin:$PATH"
+
+grep -qxF 'export PATH="$HOME/.local/bin:$PATH"' ~/.bashrc || echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
+
+llama serve -hf LiquidAI/LFM3-Audio-2B-GGUF:Q4_K_M -ngl 0 -t 18 -tb 18 --temp 0.8 -n -1 --port 8080
+
+llama serve -hf unsloth/gemma-4-12b-it-GGUF:Q4_K_M --no-mmproj -ngl 0 -t 18 -tb 18  -ctk q8_0 -ctv q8_0 --reasoning on --no-cache-prompt --cache-ram 0 -n -1 --port 8080
+
+llama cli -cl
+
+
+
+
+
